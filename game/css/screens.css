@@ -1,0 +1,107 @@
+/* screens.css — title, help, reward, victory and defeat panels.
+   Panels float over the live table so hands and life totals stay visible. */
+
+#overlay { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
+#overlay .panel-wrap {
+  position: absolute; inset: 0; display: flex;
+  align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(8,10,24,.05), rgba(8,10,24,.34) 82%);
+  pointer-events: auto;
+}
+.panel {
+  width: 640px; max-height: 660px; overflow: auto;
+  background: linear-gradient(170deg, rgba(34,42,78,.96), rgba(17,22,44,.97));
+  border: 3px solid rgba(242,193,78,.7); border-radius: 20px;
+  box-shadow: 0 30px 70px rgba(0,0,0,.75), 0 0 44px rgba(255,170,80,.25);
+  padding: 26px 38px 30px; text-align: center;
+  animation: panel-in .4s cubic-bezier(.2,.9,.3,1.25);
+}
+@keyframes panel-in { from { transform: translateY(34px) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+.panel .lantern-row { font-size: 30px; letter-spacing: 14px; }
+.panel h1 {
+  font-size: 54px; font-weight: 900; line-height: 1.04; margin: 6px 0 4px;
+  background: linear-gradient(180deg, #fff3c4, #ffb84d 70%, #ff7a45);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 10px rgba(255,140,60,.45));
+}
+.panel h2 { font-size: 40px; font-weight: 900; color: #ffd98a; margin-bottom: 8px; }
+.panel h2.defeat { color: #ff8a7a; }
+.panel .subtitle { font-size: 17.5px; color: #e9dfc2; line-height: 1.45; }
+.panel .suit-legend { display: flex; justify-content: center; gap: 12px; margin: 16px 0 6px; flex-wrap: wrap; }
+.suit-chip {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 16px; font-weight: 900; color: #141021;
+  border-radius: 999px; padding: 5px 15px;
+}
+.big-btn {
+  display: inline-block; margin-top: 18px; cursor: pointer;
+  font-size: 24px; font-weight: 900; color: #2a1a05;
+  padding: 14px 44px; border: none; border-radius: 14px;
+  background: linear-gradient(180deg, #ffe08a, #f2a93e);
+  box-shadow: 0 8px 24px rgba(242,169,62,.55), inset 0 2px 0 rgba(255,255,255,.7);
+}
+.big-btn:hover { filter: brightness(1.09); transform: translateY(-2px); }
+.ghost-btn {
+  display: inline-block; margin: 18px 0 0 12px; cursor: pointer;
+  font-size: 19px; font-weight: 800; color: #f4ecd8;
+  padding: 13px 28px; border-radius: 14px;
+  background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.4);
+}
+.ghost-btn:hover { background: rgba(255,217,138,.25); }
+.panel .controls-line { margin-top: 14px; font-size: 14.5px; color: #b9b093; }
+.panel .final-score { font-size: 25px; font-weight: 900; color: #ffd98a; margin-top: 10px; }
+.panel .run-stats { font-size: 16px; color: #e9dfc2; margin-top: 6px; line-height: 1.6; }
+
+.help-grid { text-align: left; font-size: 16px; line-height: 1.55; color: #f0e7cf; margin-top: 10px; }
+.help-grid b { color: #ffd98a; }
+.help-grid p { margin-bottom: 10px; }
+
+.reward-row { display: flex; gap: 18px; justify-content: center; margin-top: 18px; }
+.reward-choice { cursor: pointer; background: none; border: none; padding: 0; font: inherit; }
+.reward-choice .card { animation: none; }
+.reward-choice:hover .card { transform: translateY(-12px) scale(1.06); }
+.reward-rest {
+  width: 132px; height: 188px; border-radius: 13px;
+  background: linear-gradient(170deg, #2e4a2e, #17281c);
+  border: 3px solid #7fe86b; color: #eaffea;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  font-size: 17px; font-weight: 800; padding: 12px; text-align: center;
+  box-shadow: 0 10px 22px rgba(0,0,0,.55);
+  transition: transform .16s ease;
+}
+.reward-choice:hover .reward-rest { transform: translateY(-12px) scale(1.06); }
+.reward-rest .rest-icon { font-size: 46px; }
+
+/* Title panel: a wide banner across the middle band, so the cover shot
+   shows title, both hands, life totals and readable cards at once. */
+.panel.title-panel { width: 780px; padding: 16px 40px 20px; }
+.panel.title-panel .lantern-row { font-size: 22px; }
+.panel.title-panel h1 { font-size: 52px; margin: 2px 0; }
+.panel.title-panel .subtitle { font-size: 16.5px; }
+.panel.title-panel .suit-legend { margin: 10px 0 2px; }
+.panel.title-panel .big-btn, .panel.title-panel .ghost-btn { margin-top: 12px; }
+.panel.title-panel .controls-line { margin-top: 10px; }
+
+/* Title and end panels sit in the upper-middle band: enemy backs peek above,
+   the player's readable hand stays fully visible below. */
+#overlay .panel-wrap.title-wrap { align-items: flex-start; padding-top: 186px; }
+#overlay .panel-wrap.end-wrap { align-items: flex-start; padding-top: 158px; }
+.panel.end-panel { width: 720px; padding: 16px 40px 20px; }
+.panel.end-panel .lantern-row { font-size: 24px; }
+.panel.end-panel h2 { font-size: 37px; margin-bottom: 4px; }
+.panel.end-panel .subtitle { font-size: 16px; }
+.panel.end-panel .final-score { margin-top: 6px; font-size: 24px; }
+.panel.end-panel .big-btn { margin-top: 12px; padding: 11px 40px; font-size: 22px; }
+
+/* Final compaction so panels end above the player's hand. */
+#overlay .panel-wrap.title-wrap { padding-top: 156px; }
+#overlay .panel-wrap.end-wrap { padding-top: 146px; }
+.panel.title-panel { padding: 12px 40px 16px; }
+.panel.title-panel .lantern-row { display: none; }
+.panel.title-panel h1 { font-size: 46px; }
+.panel.title-panel .subtitle { font-size: 15.5px; }
+.panel.title-panel .big-btn { padding: 11px 38px; font-size: 22px; }
+.panel.title-panel .ghost-btn { padding: 10px 24px; font-size: 17px; }
+.panel.end-panel .lantern-row { display: none; }
+.panel.end-panel h2 { font-size: 44px; }
+.panel.end-panel .run-stats { font-size: 15px; line-height: 1.45; }
