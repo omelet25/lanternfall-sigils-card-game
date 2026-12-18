@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall Sigils — a card duel</title>
+<link rel="stylesheet" href="css/table.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+<div id="stage">
+  <div id="table-glow"></div>
+  <div id="resonance-flash"></div>
+
+  <header id="topbar">
+    <div id="logo">🏮 Lanternfall Sigils</div>
+    <div id="round-pips" aria-label="round progress"></div>
+    <div id="score-box">Score <strong id="score-value">0</strong></div>
+    <div id="top-buttons">
+      <button id="btn-help" class="chip-btn" title="How to play (H)">? Help</button>
+      <button id="btn-mute" class="chip-btn" title="Toggle sound (M)">🔊 Sound</button>
+      <button id="btn-restart" class="chip-btn" title="Start a new run">↻ New run</button>
+    </div>
+  </header>
+
+  <section id="enemy-zone">
+    <div id="enemy-anchor" class="fighter-card"></div>
+    <div id="enemy-hand" aria-label="opponent hand"></div>
+    <div id="intent-box"></div>
+  </section>
+
+  <section id="midline">
+    <div id="combo-meter"></div>
+    <div id="log-line"></div>
+    <div id="turn-banner"></div>
+  </section>
+
+  <section id="player-zone">
+    <div id="player-anchor" class="fighter-card"></div>
+    <div id="player-hand" aria-label="your hand"></div>
+    <div id="player-side">
+      <div id="energy-box"></div>
+      <button id="btn-end-turn">End Turn ⏎</button>
+      <div id="pile-box"></div>
+    </div>
+  </section>
+
+  <footer id="hint-bar">Click a card to play it · Keys 1–8 select · Enter plays · E ends turn · H help · M mute</footer>
+
+  <div id="fx-layer"></div>
+  <div id="overlay"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
